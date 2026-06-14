@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Pelanggaran - Peserta Didik</title>
+    <style>
+        /* Tetapan semula (Reset) dan kunci skrin penuh */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Menjadikan skrin penuh tanpa bar tatal (scrollbar) */
+        body, html {
+            width: 100vw;
+            height: 100vh;
+            background-color: #2ea3f2; /* Warna latar belakang biru */
+            display: flex;
+            overflow: hidden; 
+        }
+
+        /* ----- PALANG SISI (SIDEBAR KIRI) ----- */
+        .sidebar {
+            width: 100px;
+            height: 100vh;
+            background-color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4vh 0; 
+            box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .sidebar-top, .sidebar-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 4vh;
+            width: 100%;
+            align-items: center;
+        }
+
+        /* Gaya untuk butang ikon pautan */
+        .icon-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 55px;
+            height: 55px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+            border-radius: 50%; /* Supaya nampak bulat jika ada latar belakang */
+        }
+
+        .icon-link:hover {
+            transform: scale(1.1); /* Kesan membesar apabila kursor diletakkan */
+        }
+
+        .icon-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ----- KANDUNGAN UTAMA (KANAN) ----- */
+        .main-content {
+            flex: 1;
+            height: 100vh;
+            padding: 6vh 4vw; /* Jarak untuk bingkai putih besar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Kotak Putih Besar di tengah */
+        .content-card {
+            background-color: #FFFFFF;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Teks di dalam kotak putih */
+        .content-card h1 {
+            font-size: 2.2rem;
+            font-weight: normal;
+            color: #000000;
+            text-align: center;
+        }
+
+        /* Media Query untuk skrin komputer riba yang lebih kecil */
+        @media (max-height: 700px) {
+            .content-card h1 {
+                font-size: 1.8rem;
+            }
+            .icon-link {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-top">
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/akun.html" class="icon-link">
+                <img src="i1.png" alt="Profil">
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/dashboard.html" class="icon-link">
+                <img src="i2a.png" alt="Menu Kotak">
+            </a>
+            
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/poinpelanggaran.html" class="icon-link">
+                <img src="i3a.png" alt="Menu Catatan">
+            </a>
+            
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/lainnya.html" class="icon-link">
+                <img src="i4.png" alt="Menu Garis Tiga">
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-card">
+            <h1>Tidak ditemukan poin pelanggaran</h1>
+        </div>
+    </main>
+
+</body>
+</html>

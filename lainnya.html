@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Pengaturan - Peserta Didik</title>
+    <style>
+        /* Tetapan dasar dan penguncian scroll */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Mengunci layar agar full screen */
+        body, html {
+            width: 100vw;
+            height: 100vh;
+            background-color: #2ea3f2; /* Warna biru latar belakang */
+            display: flex;
+            overflow: hidden; 
+        }
+
+        /* ----- SIDEBAR KIRI ----- */
+        .sidebar {
+            width: 100px;
+            height: 100vh;
+            background-color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4vh 0; 
+            box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .sidebar-top, .sidebar-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 4vh;
+            width: 100%;
+            align-items: center;
+        }
+
+        .icon-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 55px;
+            height: 55px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+            border-radius: 50%;
+        }
+
+        .icon-link:hover {
+            transform: scale(1.1);
+        }
+
+        .icon-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ----- KONTEN UTAMA (KANAN) ----- */
+        .main-content {
+            flex: 1;
+            height: 100vh;
+            padding: 5vh 6vw; /* Jarak bingkai konten ke tepi layar */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3.5vh; /* Jarak antar kotak */
+        }
+
+        /* Gaya dasar untuk kotak putih */
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 25px;
+            padding: 4vh 4vw;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        /* 1. Kotak Identitas Sekolah (Atas) */
+        .school-card {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo-slot {
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+        }
+
+        .logo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .school-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            line-height: 1.2;
+            color: #000000;
+        }
+
+        /* 2. Kotak Hubungi Admin (Tengah) */
+        .contact-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-card p {
+            font-size: 1.6rem;
+            color: #000000;
+            margin-bottom: 15px;
+        }
+
+        .wa-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: #000000;
+            transition: opacity 0.2s ease;
+            width: fit-content; /* Lebar menyesuaikan isi konten */
+        }
+
+        .wa-link:hover {
+            opacity: 0.6; /* Efek memudar saat kursor diarahkan ke tombol WA */
+        }
+
+        .wa-link img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .wa-link span {
+            font-size: 1.6rem;
+        }
+
+        /* 3. Tombol Keluar (Bawah) */
+        .logout-btn {
+            background-color: #ff0000; /* Warna merah */
+            color: #FFFFFF;
+            font-size: 1.8rem;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 25px;
+            padding: 3.5vh 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            display: block;
+        }
+
+        .logout-btn:hover {
+            background-color: #cc0000; /* Merah lebih gelap saat di-hover */
+            transform: translateY(-3px); /* Efek tombol terangkat */
+        }
+
+        /* Responsif untuk layar laptop dengan resolusi lebih kecil */
+        @media (max-height: 700px) {
+            .logo-slot { width: 80px; height: 80px; }
+            .school-text { font-size: 1.4rem; }
+            .contact-card p { font-size: 1.3rem; }
+            .wa-link span { font-size: 1.3rem; }
+            .logout-btn { font-size: 1.5rem; padding: 2.5vh 20px; }
+            .icon-link { width: 45px; height: 45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-top">
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/akun.html" class="icon-link">
+                <img src="i1.png" alt="Profil">
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/dashboard.html" class="icon-link">
+                <img src="i2a.png" alt="Menu Kotak">
+            </a>
+            
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/poinpelanggaran.html" class="icon-link">
+                <img src="i3.png" alt="Menu Catatan">
+            </a>
+            
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/lainnya.html" class="icon-link">
+                <img src="i4a.png" alt="Menu Garis Tiga">
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <div class="card school-card">
+            <div class="logo-slot">
+                <img src="smansadar.png" alt="Logo Sekolah">
+            </div>
+            <div class="school-text">
+                SEKOLAH<br>
+                MENENGAH ATAS<br>
+                1 BANDAR
+            </div>
+        </div>
+
+        <div class="card contact-card">
+            <p>Terdapat kesalahan data/error? hubungi.......</p>
+            
+            <a href="https://wa.me/082369357535" class="wa-link">
+                <img src="i5.png" alt="Ikon Telepon">
+                <span>ADMIN WEBSITE (WA)</span>
+            </a>
+        </div>
+
+        <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/loginpageawal.html" class="logout-btn">
+            Keluar
+        </a>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Peserta Didik</title>
+    <style>
+        /* Reset dasar dan penguncian scroll */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Mengunci layar agar full screen dan tidak bisa di-scroll */
+        body, html {
+            width: 100vw;
+            height: 100vh;
+            background-color: #2ea3f2;
+            display: flex;
+            overflow: hidden; /* Kunci rahasia agar tidak ada scrollbar */
+        }
+
+        /* ----- SIDEBAR KIRI ----- */
+        .sidebar {
+            width: 100px;
+            height: 100vh;
+            background-color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4vh 0; /* Padding menyesuaikan tinggi layar */
+            box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .sidebar-top, .sidebar-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 4vh;
+            width: 100%;
+            align-items: center;
+        }
+
+        .icon-link {
+            display: block;
+            width: 50px;
+            height: 50px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .icon-link:hover {
+            transform: scale(1.1);
+        }
+
+        .icon-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ----- KONTEN UTAMA (KANAN) ----- */
+        .main-content {
+            flex: 1;
+            height: 100vh;
+            padding: 6vh 5vw; /* Jarak meregang mengikuti ukuran layar laptop */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Memusatkan konten di tengah layar */
+            gap: 5vh; /* Jarak antar elemen dinamis */
+        }
+
+        /* Header Identitas */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            color: #FFFFFF;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            line-height: 1.4;
+        }
+
+        .greeting strong {
+            font-size: 2.6rem;
+            font-weight: bold;
+        }
+
+        .role {
+            font-size: 2rem;
+            font-weight: 500;
+        }
+
+        /* Banner Status Hijau */
+        .status-banner {
+            background-color: #65ea4b;
+            border-radius: 20px;
+            padding: 3vh 2vw;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .status-icon {
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+        }
+
+        .status-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .status-text strong {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .status-text span {
+            font-size: 1.4rem;
+        }
+
+        /* Kumpulan Kotak "Hubungi" */
+        .action-cards {
+            display: flex;
+            gap: 3vw;
+            height: 35vh; /* Memaksa kotak mengisi sisa ruang secara proporsional */
+        }
+
+        /* Kotak Link "Hubungi" */
+        .contact-card {
+            background-color: #FFFFFF;
+            flex: 1;
+            border-radius: 25px;
+            padding: 3vh 1vw;
+            text-decoration: none;
+            color: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 2vh;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+        }
+
+        .contact-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .contact-card span {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            font-weight: bold;
+        }
+
+        /* Media Query jika ukuran laptopnya kecil (seperti 14 inci) */
+        @media (max-height: 700px) {
+            .contact-card img { width: 70px; height: 70px; }
+            .greeting strong { font-size: 2rem; }
+            .role { font-size: 1.5rem; }
+            .status-text strong { font-size: 1.4rem; }
+            .status-text span { font-size: 1.1rem; }
+            .contact-card span { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-top">
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/akun.html" class="icon-link">
+                <img src="i1.png" alt="Profil">
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/dashboard.html" class="icon-link">
+                <img src="i2.png" alt="Menu Kotak">
+            </a>
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/poinpelanggaran.html" class="icon-link">
+                <img src="i3.png" alt="Menu Catatan">
+            </a>
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/lainnya.html" class="icon-link">
+                <img src="i4.png" alt="Menu Garis Tiga">
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        
+        <header class="header">
+            <div class="greeting">
+                Halo!<br>
+                <strong>Noel Lamtama Gultom</strong>
+            </div>
+            <div class="role">Peserta Didik</div>
+        </header>
+
+        <div class="status-banner">
+            <div class="status-icon">
+                <img src="i6.png" alt="Status Aman">
+            </div>
+            <div class="status-text">
+                <strong>0 catatan pelanggaran</strong>
+                <span>Terus lah menjadi anak yang disiplin!!!</span>
+            </div>
+        </div>
+
+        <div class="action-cards">
+            
+            <a href="https://wa.me/082369357535" class="contact-card">
+                <img src="i5.png" alt="Ikon Telepon">
+                <span>Hubungi<br>Wali Kelas</span>
+            </a>
+
+            <a href="https://wa.me/082369357535" class="contact-card">
+                <img src="i5.png" alt="Ikon Telepon">
+                <span>Hubungi<br>Wali Murid</span>
+            </a>
+
+            <a href="https://wa.me/082369357535" class="contact-card">
+                <img src="i5.png" alt="Ikon Telepon">
+                <span>Hubungi<br>Guru BK</span>
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>

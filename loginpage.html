@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pusat Pencatatan Poin Pelanggaran</title>
+    <style>
+        /* Reset margin dan padding default */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Latar belakang halaman */
+        body {
+            background-color: #2ea3f2; /* Warna biru muda sesuai gambar */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Gaya untuk teks judul di atas */
+        .header-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        /* Kontainer utama untuk 2 kotak (kiri dan kanan) */
+        .main-container {
+            display: flex;
+            gap: 20px; /* Jarak antara kotak kiri dan kanan */
+            width: 100%;
+            max-width: 900px; /* Lebar maksimal agar tidak terlalu memanjang di laptop */
+        }
+
+        /* Gaya dasar untuk masing-masing kotak putih */
+        .card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 35px 30px;
+            flex: 1; /* Membagi lebar sama rata */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sedikit bayangan agar lebih elegan */
+        }
+
+        /* ----- KOTAK KIRI (Form Login) ----- */
+        .left-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Slot untuk gambar ilustrasi */
+        .image-slot {
+            width: 220px; /* Lebar gambar */
+            height: 120px; /* Tinggi gambar */
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-slot img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Gaya untuk kolom input teks dan password */
+        .input-field {
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border: 1px solid #000000; /* Garis tepi hitam */
+            border-radius: 30px; /* Membuat ujung melengkung seperti pil */
+            background-color: #b9dff5; /* Warna biru pucat untuk input */
+            font-size: 1rem;
+            outline: none;
+        }
+
+        /* Gaya untuk tombol Log in (Dibuat menggunakan tag link <a>) */
+        .login-btn {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: #2ea3f2;
+            color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9; /* Efek saat kursor diarahkan ke tombol */
+        }
+
+        /* ----- KOTAK KANAN (Catatan) ----- */
+        .right-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-card h3 {
+            color: #ff0000; /* Warna teks merah */
+            font-weight: normal;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .right-card ul {
+            padding-left: 20px; /* Memberi jarak untuk bullet point */
+        }
+
+        .right-card li {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #000000;
+            text-align: justify;
+        }
+
+        /* Media Query: Memastikan tata letak menyesuaikan jika layar dikecilkan */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column; /* Mengubah susunan menjadi atas-bawah di layar kecil */
+                align-items: center;
+            }
+            .card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">
+        PUSAT PENCATATAN POIN<br>
+        PELANGGARAN SMA NEGERI 1 BANDAR
+    </div>
+
+    <div class="main-container">
+        
+        <div class="card left-card">
+            
+            <div class="image-slot">
+                <img src="gambar2.png" alt="Ilustrasi Sekolah">
+            </div>
+
+            <input type="text" class="input-field" placeholder="Masukkan NIS/Username TP">
+            <input type="password" class="input-field" placeholder="Masukkan Sandi">
+
+            <a href="https://noellamtama28-lgtm.github.io/pusatpoinpelanggaran/dashboard.html" class="login-btn">Log in</a>
+            
+        </div>
+
+        <div class="card right-card">
+            <h3>Catatan:</h3>
+            <ul>
+                <li>Pastikan NIS/USTP dan sandi diisi dengan benar sesuai data masing-masing. Jangan menggunakan nama, NISN, atau email pada kolom NIS/USTP.</li>
+                <li>Jika mengalami kesulitan login atau lupa sandi, segera hubungi wali kelas atau petugas yang berwenang.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>

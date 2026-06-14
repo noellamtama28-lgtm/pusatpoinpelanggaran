@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Peserta Didik</title>
+    <style>
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Layout Utama - Layar Biru Full Screen */
+        body, html {
+            background-color: #2ea3f2; /* Warna biru sesuai gambar */
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Mengunci agar tidak bisa di-scroll */
+        }
+
+        /* Kotak Putih Utama di Tengah */
+        .profile-card {
+            background-color: #ffffff;
+            width: 85%; /* Mengambil 85% lebar layar laptop */
+            max-width: 1000px; /* Batas maksimal lebar kotak */
+            border-radius: 30px;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Slot Gambar Profil */
+        .profile-image-slot {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 50px;
+            border-radius: 50%; /* Membuat gambar menjadi bulat sempurna */
+            background-color: #e0e0e0; /* Warna abu-abu sementara jika gambar belum dimuat */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .profile-image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Kotak Teks Informasi (Nama, NIS, Kelas) */
+        .info-box {
+            width: 100%;
+            border: 1px solid #000000; /* Garis tepi hitam tipis */
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 26px; /* Ukuran teks besar agar proporsional di laptop */
+            color: #000000;
+        }
+
+        /* Menghilangkan margin bawah pada kotak terakhir agar rapi */
+        .info-box:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsif untuk layar laptop dengan resolusi lebih kecil */
+        @media (max-height: 700px) {
+            .profile-card {
+                padding: 40px 60px;
+            }
+            .profile-image-slot {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 30px;
+            }
+            .info-box {
+                font-size: 22px;
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        
+        <div class="profile-image-slot">
+            <img src="i1.png" alt="Ikon Profil">
+        </div>
+
+        <div class="info-box">Noel Lamtama Gultom</div>
+        <div class="info-box">24968</div>
+        <div class="info-box">Kelas XI-1</div>
+
+    </div>
+
+</body>
+</html>
